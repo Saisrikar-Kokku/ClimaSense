@@ -1,0 +1,9 @@
+# Allow all web crawlers
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://climasense.vercel.app/sitemap.xml
+
+# Disallow API routes
+Disallow: /api/

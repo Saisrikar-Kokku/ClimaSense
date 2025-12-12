@@ -1,65 +1,202 @@
-import Image from "next/image";
+'use client';
+
+import { useEffect, useState } from 'react';
+import { MapPin, CloudOff, RefreshCw } from 'lucide-react';
+import { Header, AnimatedBackground } from '@/components/layout';
+import {
+  CurrentWeather,
+  WeatherMetrics,
+  AirQuality,
+  UVIndex,
+  WindInfo,
+  Precipitation,
+  HourlyForecast,
+  DailyForecast,
+} from '@/components/weather';
+import { DashboardSkeleton } from '@/components/ui/LoadingSkeleton';
+import { Button } from '@/components/ui/button';
+import { useWeather, useAutoRefresh } from '@/hooks/useWeather';
+import { useCurrentLocation } from '@/hooks/useLocation';
+import { Location } from '@/types/weather';
 
 export default function Home() {
+  const { weatherData, isLoading, error, fetchWeather, refreshWeather } = useWeather();
+  const { getCurrentLocation, isLocating } = useCurrentLocation();
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  useAutoRefresh(900000);
+
+  useEffect(() => {
+    const initLocation = async () => {
+      const location = await getCurrentLocation();
+      if (location) {
+        fetchWeather(location);
+      } else {
+        fetchWeather({
+          name: 'London',
+          lat: 51.5074,
+          lon: -0.1278,
+          country: 'United Kingdom',
+        });
+      }
+    };
+    initLocation();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleLocationSelect = (location: Location) => {
+    fetchWeather(location);
+  };
+
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    await refreshWeather();
+    setIsRefreshing(false);
+  };
+
+  // Loading state
+  if (isLoading || isLocating) {
+    return (
+      <div className="min-h-screen bg-background">
+        <AnimatedBackground weatherCode={0} isDay={true} />
+        <Header onLocationSelect={handleLocationSelect} />
+        <main className="max-w-7xl mx-auto px-4">
+          <DashboardSkeleton />
+        </main>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error && !weatherData) {
+    return (
+      <div className="min-h-screen bg-background">
+        <AnimatedBackground weatherCode={0} isDay={true} />
+        <Header onLocationSelect={handleLocationSelect} />
+        <main className="max-w-7xl mx-auto px-4 py-20">
+          <div className="flex flex-col items-center justify-center text-center">
+            <div className="p-6 rounded-full bg-muted mb-6">
+              <CloudOff className="w-12 h-12 text-muted-foreground" />
+            </div>
+            <h2 className="text-2xl font-semibold text-foreground mb-2">
+              Unable to load weather data
+            </h2>
+            <p className="text-muted-foreground mb-6 max-w-md">{error}</p>
+            <Button onClick={() => window.location.reload()} variant="outline" className="gap-2">
+              <RefreshCw className="w-4 h-4" />
+              Try Again
+            </Button>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // No data state
+  if (!weatherData) {
+    return (
+      <div className="min-h-screen bg-background">
+        <AnimatedBackground weatherCode={0} isDay={true} />
+        <Header onLocationSelect={handleLocationSelect} />
+        <main className="max-w-7xl mx-auto px-4 py-20">
+          <div className="flex flex-col items-center justify-center text-center">
+            <div className="p-6 rounded-full bg-muted mb-6">
+              <MapPin className="w-12 h-12 text-muted-foreground" />
+            </div>
+            <h2 className="text-2xl font-semibold text-foreground mb-2">
+              Search for a location
+            </h2>
+            <p className="text-muted-foreground max-w-md">
+              Enter a city name in the search bar above or allow location access
+              to see the weather for your area.
+            </p>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen bg-background pb-10">
+      {/* Animated Background */}
+      <AnimatedBackground
+        weatherCode={weatherData.current.weatherCode}
+        isDay={weatherData.current.isDay}
+      />
+
+      {/* Header */}
+      <Header onLocationSelect={handleLocationSelect} />
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
+        {/* Current Weather Hero */}
+        <CurrentWeather
+          weather={weatherData.current}
+          location={weatherData.location}
+          daily={weatherData.daily[0]}
+          onRefresh={handleRefresh}
+          isRefreshing={isRefreshing}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        {/* Weather Metrics Grid */}
+        <section>
+          <WeatherMetrics
+            current={weatherData.current}
+            daily={weatherData.daily[0]}
+          />
+        </section>
+
+        {/* Hourly Forecast */}
+        <section className="glass-card rounded-2xl p-4">
+          <HourlyForecast hourly={weatherData.hourly} />
+        </section>
+
+        {/* Two Column Layout */}
+        <div className="grid lg:grid-cols-2 gap-6">
+          <AirQuality airQuality={weatherData.airQuality} />
+          <UVIndex
+            currentUV={weatherData.current.uvIndex}
+            hourlyData={weatherData.hourly}
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Wind and Precipitation */}
+        <div className="grid lg:grid-cols-2 gap-6">
+          <WindInfo
+            speed={weatherData.current.windSpeed}
+            direction={weatherData.current.windDirection}
+            gusts={weatherData.current.windGusts}
+          />
+          <Precipitation
+            probability={weatherData.current.precipitationProbability}
+            amount={weatherData.current.precipitation}
+            hourlyData={weatherData.hourly}
+          />
         </div>
+
+        {/* 7-Day Forecast */}
+        <section>
+          <DailyForecast daily={weatherData.daily} />
+        </section>
       </main>
+
+      {/* Footer */}
+      <footer className="max-w-7xl mx-auto px-4 py-8 mt-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <p>
+            Powered by{' '}
+            <a
+              href="https://open-meteo.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground hover:text-primary transition-colors underline-offset-4 hover:underline"
+            >
+              Open-Meteo
+            </a>
+          </p>
+          <p>ClimaSense © {new Date().getFullYear()}</p>
+        </div>
+      </footer>
     </div>
   );
 }
