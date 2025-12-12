@@ -92,25 +92,21 @@ export default function Home() {
     );
   }
 
-  // No data state
+  // No data state - show shimmer for new users
   if (!weatherData) {
     return (
       <div className="min-h-screen bg-background">
         <AnimatedBackground weatherCode={0} isDay={true} />
         <Header onLocationSelect={handleLocationSelect} />
-        <main className="max-w-7xl mx-auto px-4 py-20">
-          <div className="flex flex-col items-center justify-center text-center">
-            <div className="p-6 rounded-full bg-muted mb-6">
-              <MapPin className="w-12 h-12 text-muted-foreground" />
-            </div>
-            <h2 className="text-2xl font-semibold text-foreground mb-2">
-              Search for a location
-            </h2>
-            <p className="text-muted-foreground max-w-md">
-              Enter a city name in the search bar above or allow location access
-              to see the weather for your area.
+        <main className="max-w-7xl mx-auto px-3 sm:px-4">
+          {/* Prompt message at top */}
+          <div className="text-center py-4 mb-2">
+            <p className="text-sm text-muted-foreground">
+              <MapPin className="w-4 h-4 inline mr-1" />
+              Search for a city above to see weather
             </p>
           </div>
+          <DashboardSkeleton />
         </main>
       </div>
     );

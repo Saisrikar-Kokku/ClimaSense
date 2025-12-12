@@ -10,7 +10,7 @@ export async function searchLocations(query: string): Promise<Location[]> {
     try {
         const params = new URLSearchParams({
             name: query.trim(),
-            count: '10',
+            count: '5', // Reduced from 10 for faster response
             language: 'en',
             format: 'json',
         });
@@ -112,8 +112,8 @@ export function getCurrentPosition(): Promise<GeolocationPosition> {
         }
 
         navigator.geolocation.getCurrentPosition(resolve, reject, {
-            enableHighAccuracy: true,
-            timeout: 10000,
+            enableHighAccuracy: false, // Faster but slightly less accurate
+            timeout: 5000, // Reduced from 10s for faster fallback
             maximumAge: 600000, // Cache for 10 minutes
         });
     });

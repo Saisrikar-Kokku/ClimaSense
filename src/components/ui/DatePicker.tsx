@@ -104,34 +104,35 @@ export function DatePicker({
                 </Button>
             </PopoverTrigger>
             <PopoverContent
-                className="w-auto p-0 bg-popover border border-border shadow-2xl animate-in fade-in-0 zoom-in-95"
-                align="start"
+                className="w-[calc(100vw-24px)] sm:w-auto max-w-[340px] p-0 bg-popover border border-border shadow-2xl animate-in fade-in-0 zoom-in-95"
+                align="center"
+                sideOffset={8}
             >
                 {/* Quick Selects */}
-                <div className="p-3 border-b border-border bg-muted/30">
-                    <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-2">
+                <div className="p-2 sm:p-3 border-b border-border bg-muted/30">
+                    <p className="text-[10px] sm:text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-2">
                         Quick Select
                     </p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
                         {quickSelects.map((item) => (
                             <button
                                 key={item.label}
                                 onClick={() => handleQuickSelect(item.getDate)}
-                                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full
+                                className="flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 text-[10px] sm:text-xs font-medium rounded-full
                                            bg-secondary hover:bg-primary/20 hover:text-primary
                                            border border-border hover:border-primary/30
-                                           transition-all duration-200 hover:scale-105"
+                                           transition-all duration-200"
                             >
                                 <item.icon className="w-3 h-3" />
-                                {item.label}
+                                <span className="truncate">{item.label}</span>
                             </button>
                         ))}
                     </div>
                 </div>
 
                 {/* Month/Year Selectors */}
-                <div className="p-3 border-b border-border bg-muted/20">
-                    <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-2">
+                <div className="p-2 sm:p-3 border-b border-border bg-muted/20">
+                    <p className="text-[10px] sm:text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-2">
                         Jump to Date
                     </p>
                     <div className="flex gap-2">
@@ -140,10 +141,10 @@ export function DatePicker({
                             value={calendarDate.getMonth().toString()}
                             onValueChange={handleMonthChange}
                         >
-                            <SelectTrigger className="flex-1 h-9 text-sm bg-background border-border">
+                            <SelectTrigger className="flex-1 h-8 sm:h-9 text-xs sm:text-sm bg-background border-border">
                                 <SelectValue placeholder="Month" />
                             </SelectTrigger>
-                            <SelectContent className="bg-popover border-border shadow-xl max-h-[300px]">
+                            <SelectContent className="bg-popover border-border shadow-xl max-h-[250px]">
                                 {months.map((month, index) => (
                                     <SelectItem
                                         key={month}
@@ -161,10 +162,10 @@ export function DatePicker({
                             value={calendarDate.getFullYear().toString()}
                             onValueChange={handleYearChange}
                         >
-                            <SelectTrigger className="w-[100px] h-9 text-sm bg-background border-border">
+                            <SelectTrigger className="w-[80px] sm:w-[100px] h-8 sm:h-9 text-xs sm:text-sm bg-background border-border">
                                 <SelectValue placeholder="Year" />
                             </SelectTrigger>
-                            <SelectContent className="bg-popover border-border shadow-xl max-h-[300px]">
+                            <SelectContent className="bg-popover border-border shadow-xl max-h-[250px]">
                                 {years.map((year) => (
                                     <SelectItem
                                         key={year}

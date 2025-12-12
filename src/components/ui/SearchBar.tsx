@@ -29,7 +29,7 @@ export function SearchBar({ onSelect, placeholder = 'Search for a city...' }: Se
             if (inputValue.length >= 2) {
                 search(inputValue);
             }
-        }, 300);
+        }, 150); // Reduced from 300ms for faster response
         return () => clearTimeout(timer);
     }, [inputValue, search]);
 
@@ -117,8 +117,26 @@ export function SearchBar({ onSelect, placeholder = 'Search for a city...' }: Se
                         </span>
                     </button>
 
+                    {/* Search Results - Shimmer Loading */}
+                    {isSearching && inputValue.length >= 2 && (
+                        <>
+                            <div className="px-4 py-2 text-[10px] text-muted-foreground uppercase tracking-wider font-medium">
+                                Searching...
+                            </div>
+                            {Array.from({ length: 3 }).map((_, index) => (
+                                <div key={`shimmer-${index}`} className="w-full flex items-center gap-3 px-4 py-2.5">
+                                    <div className="w-7 h-7 rounded-lg bg-muted animate-shimmer bg-gradient-to-r from-muted/50 via-muted to-muted/50 bg-[length:200%_100%]" />
+                                    <div className="flex-1 min-w-0 space-y-1.5">
+                                        <div className="h-4 w-24 rounded bg-muted animate-shimmer bg-gradient-to-r from-muted/50 via-muted to-muted/50 bg-[length:200%_100%]" />
+                                        <div className="h-3 w-32 rounded bg-muted animate-shimmer bg-gradient-to-r from-muted/50 via-muted to-muted/50 bg-[length:200%_100%]" />
+                                    </div>
+                                </div>
+                            ))}
+                        </>
+                    )}
+
                     {/* Search Results */}
-                    {results.length > 0 && (
+                    {results.length > 0 && !isSearching && (
                         <>
                             <div className="px-4 py-2 text-[10px] text-muted-foreground uppercase tracking-wider font-medium">
                                 Search Results
