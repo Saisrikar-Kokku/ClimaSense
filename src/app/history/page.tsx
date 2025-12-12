@@ -126,7 +126,7 @@ export default function HistoryPage() {
             <AnimatedBackground weatherCode={historicalData?.daily.weatherCode ?? 0} isDay={true} />
             <Header onLocationSelect={handleLocationSelect} />
 
-            <main className="max-w-7xl mx-auto px-4 py-6">
+            <main className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
                 {/* Hero Header */}
                 <div className="relative mb-8">
                     {/* Gradient orbs */}
@@ -145,7 +145,7 @@ export default function HistoryPage() {
                                     <div className="p-2.5 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500 shadow-lg animate-pulse">
                                         <History className="w-6 h-6 text-white" />
                                     </div>
-                                    <h1 className="text-3xl font-bold text-gradient">Time Machine</h1>
+                                    <h1 className="text-2xl sm:text-3xl font-bold text-gradient">Time Machine</h1>
                                 </div>
                                 {currentLocation && (
                                     <div className="flex items-center gap-2 text-muted-foreground">
@@ -211,7 +211,7 @@ export default function HistoryPage() {
                     <div className="space-y-6">
                         {/* Hero Card */}
                         <Card className="glass-card border-0 gradient-border overflow-hidden">
-                            <div className="relative p-8">
+                            <div className="relative p-4 sm:p-8">
                                 {/* Animated orbs */}
                                 <div className="absolute -top-20 -right-20 w-64 h-64 bg-orange-500/20 rounded-full blur-[80px] animate-pulse" />
                                 <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-blue-500/20 rounded-full blur-[80px] animate-pulse" style={{ animationDelay: '1s' }} />
@@ -223,7 +223,7 @@ export default function HistoryPage() {
                                             <Calendar className="w-5 h-5 text-primary" />
                                             <span className="text-sm text-muted-foreground font-medium">Weather on</span>
                                         </div>
-                                        <h2 className="text-3xl font-bold text-gradient mb-4">
+                                        <h2 className="text-xl sm:text-3xl font-bold text-gradient mb-4">
                                             {format(parseISO(historicalData.daily.date), 'EEEE, MMMM d, yyyy')}
                                         </h2>
 
@@ -234,10 +234,10 @@ export default function HistoryPage() {
                                             {anomaly && (
                                                 <Badge
                                                     className={`px-4 py-2 rounded-full text-sm font-semibold ${anomaly.status === 'hot' || anomaly.status === 'warm'
-                                                            ? 'bg-orange-500/20 text-orange-400 border-orange-500/30'
-                                                            : anomaly.status === 'cold' || anomaly.status === 'freezing'
-                                                                ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
-                                                                : 'bg-green-500/20 text-green-400 border-green-500/30'
+                                                        ? 'bg-orange-500/20 text-orange-400 border-orange-500/30'
+                                                        : anomaly.status === 'cold' || anomaly.status === 'freezing'
+                                                            ? 'bg-blue-500/20 text-blue-400 border-blue-500/30'
+                                                            : 'bg-green-500/20 text-green-400 border-green-500/30'
                                                         }`}
                                                 >
                                                     {anomaly.deviation > 0 ? <ArrowUp className="w-3 h-3 mr-1 inline" /> : <ArrowDown className="w-3 h-3 mr-1 inline" />}
@@ -263,27 +263,27 @@ export default function HistoryPage() {
                                     </div>
 
                                     {/* Right - Temperature */}
-                                    <div className="flex-1 grid grid-cols-3 gap-4 w-full lg:w-auto">
-                                        <div className="text-center p-6 rounded-2xl bg-gradient-to-br from-orange-500/20 to-red-500/20 border border-orange-500/20 group hover:scale-105 transition-transform">
-                                            <Thermometer className="w-6 h-6 text-orange-400 mx-auto mb-2 group-hover:animate-bounce" />
+                                    <div className="flex-1 grid grid-cols-3 gap-2 sm:gap-4 w-full lg:w-auto">
+                                        <div className="text-center p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-gradient-to-br from-orange-500/20 to-red-500/20 border border-orange-500/20 group hover:scale-105 transition-transform">
+                                            <Thermometer className="w-5 h-5 sm:w-6 sm:h-6 text-orange-400 mx-auto mb-1 sm:mb-2 group-hover:animate-bounce" />
                                             <p className="text-xs text-muted-foreground font-semibold uppercase mb-1">High</p>
-                                            <p className="text-4xl font-bold text-orange-400">{Math.round(historicalData.daily.temperatureMax)}°</p>
+                                            <p className="text-2xl sm:text-4xl font-bold text-orange-400">{Math.round(historicalData.daily.temperatureMax)}°</p>
                                         </div>
-                                        <div className="text-center p-6 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/20 group hover:scale-105 transition-transform">
-                                            <Zap className="w-6 h-6 text-purple-400 mx-auto mb-2 group-hover:animate-bounce" />
+                                        <div className="text-center p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/20 group hover:scale-105 transition-transform">
+                                            <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-purple-400 mx-auto mb-1 sm:mb-2 group-hover:animate-bounce" />
                                             <p className="text-xs text-muted-foreground font-semibold uppercase mb-1">Average</p>
-                                            <p className="text-4xl font-bold text-purple-400">{Math.round(historicalData.daily.temperatureAvg)}°</p>
+                                            <p className="text-2xl sm:text-4xl font-bold text-purple-400">{Math.round(historicalData.daily.temperatureAvg)}°</p>
                                         </div>
-                                        <div className="text-center p-6 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/20 group hover:scale-105 transition-transform">
-                                            <Thermometer className="w-6 h-6 text-blue-400 mx-auto mb-2 group-hover:animate-bounce" />
+                                        <div className="text-center p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-blue-500/20 group hover:scale-105 transition-transform">
+                                            <Thermometer className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400 mx-auto mb-1 sm:mb-2 group-hover:animate-bounce" />
                                             <p className="text-xs text-muted-foreground font-semibold uppercase mb-1">Low</p>
-                                            <p className="text-4xl font-bold text-blue-400">{Math.round(historicalData.daily.temperatureMin)}°</p>
+                                            <p className="text-2xl sm:text-4xl font-bold text-blue-400">{Math.round(historicalData.daily.temperatureMin)}°</p>
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Sunrise/Sunset */}
-                                <div className="relative z-10 flex items-center justify-center gap-8 mt-8 pt-6 border-t border-border/30">
+                                <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-8 mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-border/30">
                                     <div className="flex items-center gap-3">
                                         <div className="p-2 rounded-xl bg-amber-500/20">
                                             <Sunrise className="w-5 h-5 text-amber-400" />
@@ -308,7 +308,7 @@ export default function HistoryPage() {
                         </Card>
 
                         {/* Stats Row */}
-                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                             <Card className="glass-card border-0 card-hover overflow-hidden group">
                                 <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-400 opacity-60 group-hover:opacity-100 transition-opacity" />
                                 <CardContent className="p-4">

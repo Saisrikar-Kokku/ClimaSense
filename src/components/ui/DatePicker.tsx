@@ -89,15 +89,15 @@ export function DatePicker({
                 <Button
                     variant="outline"
                     className={cn(
-                        'w-[280px] justify-start text-left font-normal',
+                        'w-full sm:w-[280px] justify-start text-left font-normal',
                         'bg-card/80 backdrop-blur-sm border-border/50 hover:bg-secondary/80',
                         'transition-all duration-300 group shadow-lg',
                         !selected && 'text-muted-foreground'
                     )}
                 >
-                    <CalendarIcon className="mr-2 h-4 w-4 text-primary group-hover:scale-110 transition-transform" />
+                    <CalendarIcon className="mr-2 h-4 w-4 text-primary group-hover:scale-110 transition-transform shrink-0" />
                     {selected ? (
-                        <span className="font-medium">{format(selected, 'PPP')}</span>
+                        <span className="font-medium truncate">{format(selected, 'PPP')}</span>
                     ) : (
                         <span>{placeholder}</span>
                     )}
