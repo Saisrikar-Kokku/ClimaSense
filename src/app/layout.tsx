@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://climasense.vercel.app"),
+  metadataBase: new URL("https://trueweather24.vercel.app"),
   title: {
     default: "ClimaSense - Weather Intelligence",
     template: "%s | ClimaSense",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ClimaSense - Weather Intelligence",
     description: "Real-time weather dashboard with AQI, UV index, forecasts, and historical climate data",
-    url: "https://climasense.vercel.app",
+    url: "https://trueweather24.vercel.app",
     siteName: "ClimaSense",
     type: "website",
     locale: "en_US",
@@ -54,7 +54,10 @@ export const metadata: Metadata = {
     creator: "@ClimaSense",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
     apple: "/apple-touch-icon.png",
   },
   manifest: "/manifest.json",
